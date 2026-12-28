@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuroraX Hub Key</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #ff2020;
+    --red-light: #ff6666;
+    --bg: #080808;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 15% 20%, #a9000020, transparent 40%),
+        radial-gradient(ellipse at 85% 85%, #ff000018, transparent 45%),
+        #080808;
+    overflow: hidden;
+}
+
+.grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#ff303008 1px, transparent 1px),
+        linear-gradient(90deg,#ff303008 1px,transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom,black,transparent);
+}
+
+.glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: #ff0000;
+    filter: blur(150px);
+    opacity: .12;
+    border-radius: 50%;
+    animation: glowMove 10s ease-in-out infinite alternate;
+}
+
+.glow.one {
+    top: -160px;
+    left: -100px;
+}
+
+.glow.two {
+    bottom: -160px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes glowMove {
+    to {
+        transform: translate(120px,100px) scale(1.3);
+    }
+}
+
+/* PARTICLES */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -15px;
+    width: 3px;
+    height: 3px;
+    background: #ff3030;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ff2020;
+    animation: particleMove linear infinite;
+}
+
+@keyframes particleMove {
+    0% {
+        transform: translate3d(0,0,0) scale(.5);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    85% { opacity: .8; }
+    100% {
+        transform: translate3d(70px,-110vh,0) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* LOADING SCREEN */
+
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background:
+        radial-gradient(circle at center,#250808 0%,#080808 55%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    animation: loaderEnter 1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes loaderEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.75);
+        filter: blur(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* A LOGO LOADING */
+
+.loader-logo {
+    width: 115px;
+    height: 115px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    animation: logoHover 3s ease-in-out infinite;
+}
+
+.loader-logo::before,
+.loader-logo::after {
+    content: "";
+    position: absolute;
+    border-radius: 30px;
+    border: 1px solid #ff3030;
+    inset: 0;
+}
+
+.loader-logo::before {
+    animation: logoRotate 5s linear infinite;
+    box-shadow:
+        0 0 20px #ff202033,
+        inset 0 0 20px #ff202022;
+}
+
+.loader-logo::after {
+    inset: 10px;
+    border-color: #ff6666;
+    animation: logoRotate 4s linear infinite reverse;
+}
+
+.logo-letter {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 76px;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(
+        145deg,
+        #ffffff 5%,
+        #ff7777 35%,
+        #ff1010 65%,
+        #870000 100%
+    );
+    background-size: 200% 200%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    filter: drop-shadow(0 0 12px #ff2020)
+            drop-shadow(0 0 25px #ff000088);
+    animation: letterGlow 2s ease-in-out infinite alternate;
+    z-index: 2;
+}
+
+@keyframes logoRotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes logoHover {
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes letterGlow {
+    from {
+        filter: drop-shadow(0 0 8px #ff2020);
+        transform: scale(.94);
+    }
+    to {
+        filter: drop-shadow(0 0 24px #ff2020)
+                drop-shadow(0 0 40px #ff0000);
+        transform: scale(1.06);
+    }
+}
+
+.loader-title {
+    font-family: 'Orbitron';
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: white;
+    text-shadow: 0 0 15px #ff2020;
+}
+
+.loader-subtitle {
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-top: 12px;
+}
+
+.loading-track {
+    width: 190px;
+    height: 3px;
+    background: #291010;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 28px;
+}
+
+.loading-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#a00000,#ff3030,#ff9999);
+    box-shadow: 0 0 15px #ff2020;
+    animation: loadingFill 2.2s cubic-bezier(.4,0,.2,1) forwards;
+}
+
+@keyframes loadingFill {
+    to { width: 100%; }
+}
+
+/* MAIN CARD */
+
+.container {
+    width: 90%;
+    max-width: 430px;
+    position: relative;
+    z-index: 5;
+    padding: 30px 26px;
+    background: rgba(17,10,10,.94);
+    border: 1px solid #ff303044;
+    border-radius: 23px;
+    box-shadow:
+        0 0 50px #ff000018,
+        0 25px 80px #00000099;
+    animation: cardShow 1s ease both;
+}
+
+@keyframes cardShow {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* TOP BAR */
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.online {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    color: #ff5555;
+}
+
+.online-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff2020;
+    box-shadow: 0 0 12px #ff2020;
+    animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .3; }
+}
+
+.timer {
+    font-family: 'Orbitron';
+    font-size: 10px;
+    color: #ff6666;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: #ff202012;
+    border: 1px solid #ff303044;
+    box-shadow: 0 0 15px #ff202015;
+}
+
+/* MAIN LOGO */
+
+.main-logo {
+    width: 76px;
+    height: 76px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+    background: linear-gradient(145deg,#310909,#100909);
+    border: 1px solid #ff3030;
+    border-radius: 21px;
+    box-shadow: 0 0 25px #ff202044;
+    animation: mainFloat 3s ease-in-out infinite;
+}
+
+.main-logo::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px solid #ff303055;
+    border-radius: 25px;
+    animation: logoRotate 8s linear infinite;
+}
+
+.main-logo span {
+    font-family: 'Orbitron';
+    font-size: 45px;
+    font-weight: 900;
+    color: #ff3030;
+    text-shadow: 0 0 20px #ff2020;
+}
+
+@keyframes mainFloat {
+    50% { transform: translateY(-5px); }
+}
+
+/* TITLE */
+
+h1 {
+    text-align: center;
+    font-family: 'Orbitron';
+    font-size: clamp(21px,5.8vw,27px);
+    font-weight: 900;
+    letter-spacing: .5px;
+    background: linear-gradient(90deg,#ff3030,#ff9999,#ff2020);
+    background-size: 200%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: titleMove 4s linear infinite;
+}
+
+@keyframes titleMove {
+    to { background-position: 200%; }
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 11px;
+    color: #777;
+    margin-top: 12px;
+    margin-bottom: 30px;
+}
+
+/* KEY BOX */
+
+.key-box {
+    position: relative;
+    padding: 21px 13px;
+    border-radius: 14px;
+    background: linear-gradient(140deg,#201010,#0c0909);
+    border: 1px solid #ff303055;
+    overflow: hidden;
+    margin-bottom: 18px;
+    transition: .35s ease;
+}
+
+.key-box:hover {
+    border-color: #ff3030;
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #ff202022;
+}
+
+.key-box::before {
+    content: "";
+    position: absolute;
+    width: 55%;
+    height: 1px;
+    background: linear-gradient(90deg,transparent,#ff5555,transparent);
+    top: 0;
+    left: -60%;
+    animation: lightScan 3s linear infinite;
+}
+
+@keyframes lightScan {
+    to { left: 120%; }
+}
+
+.key-label {
+    text-align: center;
+    color: #888;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+#key {
+    color: #ff6666;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.7;
+    word-break: break-all;
+    text-shadow: 0 0 13px #ff202044;
+}
+
+/* COPY BUTTON */
+
+.copy {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #ff6565;
+    border-radius: 11px;
+    background: linear-gradient(100deg,#a90000,#ff3030,#b50000);
+    background-size: 200%;
+    color: white;
+    font-family: 'Orbitron';
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #ff101033;
+    transition: .3s;
+    animation: buttonMove 4s linear infinite;
+}
+
+@keyframes buttonMove {
+    to { background-position: 200%; }
+}
+
+.copy:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px #ff202066;
+}
+
+.copy:active {
+    transform: scale(.97);
+}
+
+.message {
+    text-align: center;
+    color: #ff7777;
+    font-size: 10px;
+    margin-top: 13px;
+    min-height: 14px;
+}
+
+.footer {
+    border-top: 1px solid #ffffff0d;
+    padding-top: 19px;
+    margin-top: 20px;
+    color: #555;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.footer span {
+    color: #ff3030;
+}
+
+@media(max-width:400px) {
+    .container {
+        padding: 25px 19px;
+    }
+
+    #key {
+        font-size: 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background">
+    <div class="grid"></div>
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+</div>
+
+<div class="particles" id="particles"></div>
+
+<!-- LOADING -->
+
+<div class="loader" id="loader">
+    <div class="loader-content">
+
+        <div class="loader-logo">
+            <span class="logo-letter">A</span>
+        </div>
+
+        <div class="loader-title">AURORAX HUB</div>
+
+        <div class="loader-subtitle">
+            INITIALIZING KEY SYSTEM
+        </div>
+
+        <div class="loading-track">
+            <div class="loading-fill"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div class="container">
+
+    <div class="top">
+
+        <div class="online">
+            <span class="online-dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+        <div class="timer" id="timer">
+            24:00:00
+        </div>
+
+    </div>
+
+    <div class="main-logo">
+        <span>A</span>
+    </div>
+
+    <h1>AuroraX Hub Key</h1>
+
+    <p class="subtitle">
+        Premium Access Key System
+    </p>
+
+    <div class="key-box">
+
+        <div class="key-label">
+            YOUR ACCESS KEY
+        </div>
+
+        <div id="key"></div>
+
+    </div>
+
+    <button class="copy" id="copyButton" onclick="copyKey()">
+        COPY KEY
+    </button>
+
+    <div class="message" id="message"></div>
+
+    <div class="footer">
+        POWERED BY <span>AURORAX HUB</span> © 2026
+    </div>
+
+</div>
+
+<script>
+
+/* PARTICLES */
+
+const particleArea = document.getElementById("particles");
+
+for (let i = 0; i < 55; i++) {
+    const p = document.createElement("div");
+
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.animationDuration = (6 + Math.random() * 12) + "s";
+    p.style.animationDelay = (Math.random() * 12) + "s";
+    p.style.width = (2 + Math.random() * 3) + "px";
+    p.style.height = p.style.width;
+
+    particleArea.appendChild(p);
+}
+
+/* KEY CONFIGURATION */
+
+const PREFIX = "AuroraXHub";
+const SUFFIX = "j";
+const MIDDLE_LENGTH = 20;
+const DURATION = 24 * 60 * 60 * 1000;
+
+const KEY_STORAGE = "auroraxhub_key";
+const EXPIRY_STORAGE = "auroraxhub_expiry";
+
+/* GENERATE RANDOM KEY */
+
+function createKey() {
+
+    const chars =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+    let middle = "";
+
+    const randomValues = new Uint32Array(MIDDLE_LENGTH);
+    crypto.getRandomValues(randomValues);
+
+    for (let i = 0; i < MIDDLE_LENGTH; i++) {
+        middle += chars[randomValues[i] % chars.length];
+    }
+
+    return PREFIX + middle + SUFFIX;
+}
+
+/* SAVE AND DISPLAY KEY */
+
+function initializeKey(force = false) {
+
+    let key = localStorage.getItem(KEY_STORAGE);
+    let expiry = Number(localStorage.getItem(EXPIRY_STORAGE));
+
+    if (force || !key || !expiry || Date.now() >= expiry) {
+
+        key = createKey();
+        expiry = Date.now() + DURATION;
+
+        localStorage.setItem(KEY_STORAGE, key);
+        localStorage.setItem(EXPIRY_STORAGE, String(expiry));
+
+        document.getElementById("message").textContent =
+            "NEW ACCESS KEY ACTIVATED";
+
+        const keyElement = document.getElementById("key");
+
+        keyElement.style.opacity = "0";
+
+        setTimeout(() => {
+            keyElement.textContent = key;
+            keyElement.style.transition = "opacity .5s ease";
+            keyElement.style.opacity = "1";
+        }, 150);
+
+    } else {
+
+        document.getElementById("key").textContent = key;
+
+    }
+
+}
+
+/* START KEY */
+
+initializeKey();
+
+/* COUNTDOWN */
+
+function updateTimer() {
+
+    let expiry = Number(localStorage.getItem(EXPIRY_STORAGE));
+
+    if (!expiry || Date.now() >= expiry) {
+        initializeKey(true);
+        expiry = Number(localStorage.getItem(EXPIRY_STORAGE));
+    }
+
+    const remaining = Math.max(0, expiry - Date.now());
+
+    const hours = Math.floor(remaining / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    document.getElementById("timer").textContent =
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+updateTimer();
+
+setInterval(updateTimer, 1000);
+
+/* COPY KEY */
+
+async function copyKey() {
+
+    const key = document.getElementById("key").textContent;
+    const button = document.getElementById("copyButton");
+    const message = document.getElementById("message");
+
+    try {
+
+        await navigator.clipboard.writeText(key);
+
+        button.textContent = "✓ COPIED!";
+        message.textContent = "KEY COPIED SUCCESSFULLY";
+
+        setTimeout(() => {
+            button.textContent = "COPY KEY";
+        }, 1800);
+
+    } catch (error) {
+
+        message.textContent =
+            "Clipboard unavailable. Please use HTTPS.";
+
+    }
+
+}
+
+/* LOADING */
+
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+        document.getElementById("loader").classList.add("hide");
+    }, 2300);
+
+});
+
+/* CHECK WHEN TAB RETURNS */
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        updateTimer();
+    }
+});
+
+/* SYNC MULTIPLE TABS */
+
+window.addEventListener("storage", (event) => {
+
+    if (event.key === KEY_STORAGE || event.key === EXPIRY_STORAGE) {
+        initializeKey();
+        updateTimer();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
